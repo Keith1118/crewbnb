@@ -1,0 +1,127 @@
+<% all_properties = @properties_by_town.values.flatten %>
+<% beds = all_properties.sum { |p| p.max_guests.to_i } %>
+<% from_price = all_properties.map(&:price_per_night).compact.min %>
+<% town_names = @towns.map(&:name).to_sentence %>
+
+<% content_for(:title, "Accommodation for Contractors Working in Dublin | Crewbase") %>
+<% meta_description "Accommodation for contractors working in Dublin: rooms and houses in #{town_names}, commutable to Citywest, Tallaght, Blanchardstown and the M50#{", from €#{from_price.to_i} a night" if from_price}. Weekday pricing, parking and an invoice for every stay." %>
+
+<% content_for(:head) do %>
+  <script type="application/ld+json">
+    <%= raw json_escape(breadcrumb_structured_data([
+          [ "Crewbase", root_url ],
+          [ "Contractor accommodation", properties_url ],
+          [ "Near Dublin", dublin_area_url ]
+        ]).to_json) %>
+  </script>
+  <script type="application/ld+json">
+    <%= raw json_escape({
+          "@context" => "https://schema.org",
+          "@type" => "ItemList",
+          "name" => "Accommodation for contractors working in Dublin",
+          "itemListElement" => all_properties.each_with_index.map { |p, i|
+            { "@type" => "ListItem", "position" => i + 1, "url" => property_url(p), "name" => p.title }
+          }
+        }.to_json) %>
+  </script>
+<% end %>
+
+<%# ===== HERO ===== %>
+<section class="bg-[#0F224F] pt-10 pb-12">
+  <div class="max-w-screen-xl mx-auto px-6">
+    <nav class="flex flex-wrap items-center gap-2 text-sm text-blue-200/60 mb-4" aria-label="Breadcrumb">
+      <%= link_to "Home", root_path, class: "hover:text-white transition-colors" %>
+      <span aria-hidden="true">/</span>
+      <%= link_to "Contractor accommodation", properties_path, class: "hover:text-white transition-colors" %>
+      <span aria-hidden="true">/</span>
+      <span class="text-white">Near Dublin</span>
+    </nav>
+    <h1 class="font-headline text-3xl md:text-4xl font-extrabold text-white leading-[1.1] tracking-tight mb-4 max-w-3xl">
+      Accommodation for contractors working in Dublin
+    </h1>
+    <p class="text-blue-200/80 text-base md:text-lg max-w-2xl mb-8">
+      Rooms and whole houses in <%= town_names %>, a commute from Dublin's west and south sites, sleeping <%= beds %> in total<% if from_price %>, from €<%= from_price.to_i %> a night<% end %>. Weekday pricing, parking and a proper invoice for every stay.
+    </p>
+    <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+      <%= link_to root_path(anchor: "enquiry"),
+          class: "inline-flex items-center justify-center gap-2 bg-white text-[#0F224F] px-6 py-3 rounded-xl font-semibold text-sm hover:bg-blue-50 transition-colors" do %>
+        Send your requirements
+      <% end %>
+      <%= mail_to contact_email, "Email #{contact_email}", subject: "Accommodation enquiry — Dublin job",
+          class: "inline-flex items-center justify-center border border-white/25 text-white px-6 py-3 rounded-xl font-semibold text-sm hover:bg-white/10 transition-colors" %>
+    </div>
+  </div>
+</section>
+
+<%# ===== WHY OUTSIDE THE CITY — honest about where the places are ===== %>
+<section class="bg-white py-14">
+  <div class="max-w-3xl mx-auto px-6">
+    <h2 class="font-headline text-2xl font-bold text-slate-900 mb-4">Outside the city, on the roads into it</h2>
+    <div class="space-y-4 text-slate-600 leading-relaxed">
+      <p>None of our places are in Dublin itself, and we'd rather say so up front. They're in towns on the main roads in: close enough for a crew to drive to a site in the morning, far enough out that a team gets parking and room to spread out for less than a city hotel charges for a single.</p>
+      <% if (%w[blessington edenderry] - @towns.map(&:slug)).empty? %>
+      <p>For most Dublin sites Blessington is the closer base: the N81 runs straight up to Citywest, Tallaght and the M50, and the houses there take a whole crew under one roof. Edenderry is further out, on the road to Enfield and the M4, so it suits jobs on the Kildare and Meath side of Dublin, and its rooms suit a crew that doesn't need a whole house. Tell us where the site is and we'll say honestly which works, or if neither does.</p>
+      <% end %>
+    </div>
+  </div>
+</section>
+
+<%# ===== DRIVE TIMES — worked out, not hand-typed ===== %>
+<section class="bg-slate-50 py-14 border-t border-slate-100">
+  <div class="max-w-3xl mx-auto px-6">
+    <h2 class="font-headline text-2xl font-bold text-slate-900 mb-1">Drive times to Dublin sites</h2>
+    <p class="text-xs text-slate-400 mb-6">Approximate, outside rush hour.</p>
+    <div class="overflow-x-auto bg-white rounded-2xl border border-slate-100">
+      <table class="w-full text-sm">
+        <thead>
+          <tr class="text-left text-slate-500">
+            <th scope="col" class="px-4 py-3 font-medium">To</th>
+            <% @towns.each do |town| %>
+              <th scope="col" class="px-4 py-3 font-medium text-right">From <%= link_to town.name, town_path(town), class: "text-[#0F224F] hover:underline" %></th>
+            <% end %>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          <% Town::DUBLIN_SITES.each do |place| %>
+            <tr>
+              <th scope="row" class="px-4 py-3 text-left font-normal text-slate-700"><%= place.name %></th>
+              <% @towns.each do |town| %>
+                <td class="px-4 py-3 text-right font-semibold text-slate-900">~<%= format_drive_time(approx_drive_minutes(town.distance_to(place))) %></td>
+              <% end %>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<%# ===== LISTINGS, BY TOWN ===== %>
+<% @properties_by_town.each do |town, properties| %>
+  <section class="bg-white py-14 border-t border-slate-100">
+    <div class="max-w-screen-xl mx-auto px-6">
+      <div class="flex flex-wrap items-baseline justify-between gap-3 mb-8">
+        <h2 class="font-headline text-2xl font-bold text-slate-900">
+          <%= town.name %>, Co. <%= town.county %>
+          <span class="text-base font-medium text-slate-500">— ~<%= format_drive_time(approx_drive_minutes(town.distance_to(Town::DUBLIN))) %> to the city centre</span>
+        </h2>
+        <%= link_to "More on #{town.name}", town_path(town), class: "text-sm font-semibold text-[#0F224F] hover:underline" %>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <%= render partial: "properties/property_card", collection: properties, as: :property %>
+      </div>
+    </div>
+  </section>
+<% end %>
+
+<%# ===== CTA ===== %>
+<section class="bg-slate-50 py-14 border-t border-slate-100">
+  <div class="max-w-screen-xl mx-auto px-6">
+    <div class="bg-[#0F224F] rounded-2xl px-8 py-12 md:px-16 text-center">
+      <h2 class="font-headline text-2xl md:text-3xl font-bold text-white mb-3">Housing a crew for a Dublin job?</h2>
+      <p class="text-blue-200/60 max-w-md mx-auto mb-8 text-sm">Send the site, the dates and the numbers. We'll come back within 24 hours.</p>
+      <%= link_to "Send an enquiry", root_path(anchor: "enquiry"),
+          class: "inline-block bg-white text-[#0F224F] px-7 py-3 rounded-xl font-semibold text-sm hover:bg-blue-50 transition-colors" %>
+    </div>
+  </div>
+</section>

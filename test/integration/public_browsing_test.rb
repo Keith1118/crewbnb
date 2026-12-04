@@ -138,7 +138,7 @@ class PublicBrowsingTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert_select "h1", text: /Contractor accommodation in Edenderry, Co\. Offaly/
-    assert_select "title", text: /Contractor Accommodation in Edenderry/
+    assert_select "title", text: /Contractor & Crew Accommodation in Edenderry/
     assert_match "Edenderry Twin", @response.body
     assert_no_match "Edenderry Draft", @response.body
     assert_no_match "Lakeside House", @response.body
@@ -193,6 +193,38 @@ class PublicBrowsingTest < ActionDispatch::IntegrationTest
     get sitemap_path
     assert_match town_url("edenderry"), @response.body
     assert_no_match town_url("blessington"), @response.body
+    assert_match dublin_area_url, @response.body
+  end
+
+  test "the Dublin page lists every town's stays with drive times into Dublin" do
+    create(:property, status: :published, city: "Edenderry", title: "Edenderry Twin")
+    create(:property, status: :published, city: "Blessington", title: "Lakeside House")
+    create(:property, :draft, city: "Blessington", title: "Lakeside Draft")
+
+    get dublin_area_path
+
+    assert_response :success
+    assert_select "h1", text: /Accommodation for contractors working in Dublin/
+    assert_select "title", text: /Accommodation for Contractors Working in Dublin/
+    assert_match "Edenderry Twin", @response.body
+    assert_match "Lakeside House", @response.body
+    assert_no_match "Lakeside Draft", @response.body
+    assert_select "th", text: "Citywest"
+    assert_select "a[href=?]", town_path("edenderry")
+    assert_select "a[href=?]", town_path("blessington")
+
+    types = css_select("script[type='application/ld+json']").map { |s| JSON.parse(s.text)["@type"] }
+    assert_includes types, "BreadcrumbList"
+    assert_includes types, "ItemList"
+  end
+
+  test "the Dublin page is a 404 with no live listings, and town pages link to it" do
+    get dublin_area_path
+    assert_response :not_found
+
+    create(:property, status: :published, city: "Edenderry")
+    get town_path("edenderry")
+    assert_select "a[href=?]", dublin_area_path
   end
 
   private

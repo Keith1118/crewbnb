@@ -25,6 +25,13 @@ xml.urlset xmlns: "http://www.sitemaps.org/schemas/sitemap/0.9" do
     end
   end
 
+  if @towns.any?
+    xml.url do
+      xml.loc dublin_area_url
+      xml.changefreq "weekly"
+    end
+  end
+
   @properties.each do |property|
     xml.url do
       xml.loc property_url(property)

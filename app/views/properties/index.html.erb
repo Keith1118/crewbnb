@@ -11,6 +11,7 @@
       <p class="text-sm text-on-surface-variant mb-6">
         By town:
         <% towns.each_with_index do |town, i| %><%= ", " if i.positive? %><%= link_to "#{town.name}, Co. #{town.county}", town_path(town), class: "font-semibold text-primary-container hover:underline" %><% end %>
+        · <%= link_to "Near Dublin", dublin_area_path, class: "font-semibold text-primary-container hover:underline" %>
       </p>
     <% end %>
 

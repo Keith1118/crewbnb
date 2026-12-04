@@ -22,6 +22,11 @@ class Town
   ENFIELD   = Place.new("Enfield", 53.4153, -6.8344)
   TALLAGHT  = Place.new("Tallaght", 53.2859, -6.3733)
   CITYWEST  = Place.new("Citywest", 53.2836, -6.4250)
+  BLANCHARDSTOWN = Place.new("Blanchardstown", 53.3881, -6.3775)
+  DUBLIN_AIRPORT = Place.new("Dublin Airport", 53.4264, -6.2499)
+
+  # Where Dublin jobs tend to be, for the drive-time table on the Dublin page.
+  DUBLIN_SITES = [ DUBLIN, CITYWEST, TALLAGHT, BLANCHARDSTOWN, DUBLIN_AIRPORT ].freeze
 
   attr_reader :slug, :name, :county, :latitude, :longitude, :intro, :nearby
 

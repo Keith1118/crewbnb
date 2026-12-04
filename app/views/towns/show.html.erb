@@ -3,7 +3,7 @@
 <% with_parking = @properties.count(&:has_parking) %>
 <% town_label = "#{@town.name}, Co. #{@town.county}" %>
 
-<% content_for(:title, "Contractor Accommodation in #{@town.name}, Co. #{@town.county} | Crewbase") %>
+<% content_for(:title, "Contractor & Crew Accommodation in #{@town.name}, Co. #{@town.county} | Crewbase") %>
 <% meta_description "Contractor accommodation in #{town_label}: #{pluralize(@properties.size, 'listing')} sleeping #{beds} in total#{", from €#{from_price.to_i} a night" if from_price}. Weekday pricing and an invoice for every stay — tell us the job and we'll reply within 24 hours." %>
 
 <% content_for(:head) do %>
@@ -135,13 +135,12 @@
           class: "inline-block bg-white text-[#0F224F] px-7 py-3 rounded-xl font-semibold text-sm hover:bg-blue-50 transition-colors" %>
     </div>
 
-    <% if @other_towns.any? %>
-      <div class="mt-10 text-center text-sm text-slate-500">
-        Also:
-        <% @other_towns.each do |town| %>
-          <%= link_to "contractor accommodation in #{town.name}", town_path(town), class: "font-semibold text-[#0F224F] hover:underline" %>
-        <% end %>
-      </div>
-    <% end %>
+    <div class="mt-10 text-center text-sm text-slate-500">
+      Also:
+      <% @other_towns.each do |town| %>
+        <%= link_to "contractor accommodation in #{town.name}", town_path(town), class: "font-semibold text-[#0F224F] hover:underline" %> ·
+      <% end %>
+      <%= link_to "accommodation for contractors working in Dublin", dublin_area_path, class: "font-semibold text-[#0F224F] hover:underline" %>
+    </div>
   </div>
 </section>

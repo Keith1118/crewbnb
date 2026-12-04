@@ -267,6 +267,7 @@
               <% footer_towns.each do |town| %>
                 <%= link_to town.name, town_path(town), class: "block hover:text-slate-900 transition-colors" %>
               <% end %>
+              <%= link_to "Near Dublin", dublin_area_path, class: "block hover:text-slate-900 transition-colors" %>
               <%= link_to "All listings", properties_path, class: "block hover:text-slate-900 transition-colors" %>
             </div>
           </div>
