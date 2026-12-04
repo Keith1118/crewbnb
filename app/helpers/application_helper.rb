@@ -15,6 +15,16 @@ module ApplicationHelper
     Rails.application.config.x.contact_email
   end
 
+  def contact_phone
+    Rails.application.config.x.contact_phone
+  end
+
+  # A tel: link to the contact number — digits and the leading + only.
+  def phone_link(text = contact_phone, **options, &block)
+    href = "tel:#{contact_phone.gsub(/[^\d+]/, "")}"
+    block ? link_to(href, **options, &block) : link_to(text, href, **options)
+  end
+
   def meta_image
     content_for?(:meta_image) ? content_for(:meta_image) : "#{request.base_url}/icon.png"
   end

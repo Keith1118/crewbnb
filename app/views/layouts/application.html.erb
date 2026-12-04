@@ -37,6 +37,7 @@
         "url": "<%= request.base_url %>",
         "logo": "<%= request.base_url %>/icon.png",
         "email": "<%= contact_email %>",
+        "telephone": "<%= contact_phone %>",
         "description": "Contractor accommodation in Ireland for working crews of every kind — construction, film, engineering, business teams and more. Weekday pricing, automatic invoices, stays built for people who travel for work."
       }
     </script>
@@ -203,6 +204,8 @@
                 <div class="pt-3">
                   <%= mail_to contact_email, "Email us", subject: "Accommodation enquiry",
                       class: "block text-center py-2.5 bg-[#0F224F] text-white rounded-xl text-sm font-semibold hover:bg-[#002d75] transition-colors" %>
+                  <%= phone_link "Call #{contact_phone}",
+                      class: "block text-center mt-2 py-2.5 border border-slate-200 text-[#0F224F] rounded-xl text-sm font-semibold hover:bg-slate-50 transition-colors" %>
                 </div>
               <% end %>
             </div>
@@ -257,6 +260,7 @@
             <%= link_to "Home", root_path, class: "block hover:text-slate-900 transition-colors" %>
             <%= link_to "Contact us", contact_path, class: "block hover:text-slate-900 transition-colors" %>
             <%= mail_to contact_email, contact_email, subject: "Accommodation enquiry", class: "block hover:text-slate-900 transition-colors" %>
+            <%= phone_link class: "block hover:text-slate-900 transition-colors" %>
           </div>
         </div>
 

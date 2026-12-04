@@ -227,6 +227,15 @@ class PublicBrowsingTest < ActionDispatch::IntegrationTest
     assert_select "a[href=?]", dublin_area_path
   end
 
+  test "the contact number is on the home and contact pages as a tel: link" do
+    get root_path
+    assert_select "a[href='tel:+353870072111']", minimum: 1
+    assert_match '"telephone": "+353 87 007 2111"', @response.body
+
+    get contact_path
+    assert_select "a[href='tel:+353870072111']", text: "+353 87 007 2111"
+  end
+
   private
 
   def with_bookings_open

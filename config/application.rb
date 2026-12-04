@@ -25,6 +25,7 @@ module Crewbase
 
     # The address printed on the site for people to write to.
     config.x.contact_email = ENV.fetch("CONTACT_EMAIL", "info@crewbase.ie")
+    config.x.contact_phone = ENV.fetch("CONTACT_PHONE", "+353 87 007 2111")
 
     # Where mail the site sends us is delivered. Deliberately separate from the
     # address above: domain mail for info@crewbase.ie isn't reaching us, so our

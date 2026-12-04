@@ -19,6 +19,10 @@
         <span class="material-symbols-outlined text-base" aria-hidden="true">mail</span>
         Email <%= contact_email %>
       <% end %>
+      <%= phone_link class: "inline-flex items-center justify-center gap-2 border border-white/25 text-white px-6 py-3 rounded-xl font-semibold text-sm hover:bg-white/10 transition-colors" do %>
+        <span class="material-symbols-outlined text-base" aria-hidden="true">call</span>
+        <%= contact_phone %>
+      <% end %>
       <%= link_to "Or send your requirements", root_path(anchor: "enquiry"),
           class: "inline-flex items-center justify-center border border-white/25 text-white px-6 py-3 rounded-xl font-semibold text-sm hover:bg-white/10 transition-colors" %>
     </div>
@@ -107,7 +111,8 @@
       <p class="text-slate-500 text-sm">
         We reply within 24 hours, usually quicker. Or email
         <%= mail_to contact_email, contact_email, subject: "Accommodation enquiry",
-            class: "font-semibold text-[#0F224F] hover:underline" %> directly — whichever suits.
+            class: "font-semibold text-[#0F224F] hover:underline" %> or ring
+        <%= phone_link class: "font-semibold text-[#0F224F] hover:underline whitespace-nowrap" %> directly — whichever suits.
       </p>
     </div>
 
@@ -305,6 +310,8 @@
           Send an enquiry
         <% end %>
         <%= mail_to contact_email, "Email #{contact_email}", subject: "Accommodation enquiry",
+            class: "border border-white/25 text-white px-7 py-3 rounded-xl font-semibold text-sm hover:bg-white/10 transition-colors" %>
+        <%= phone_link "Call #{contact_phone}",
             class: "border border-white/25 text-white px-7 py-3 rounded-xl font-semibold text-sm hover:bg-white/10 transition-colors" %>
       </div>
     </div>
