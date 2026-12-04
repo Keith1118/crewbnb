@@ -88,7 +88,7 @@
             <tr>
               <th scope="row" class="px-4 py-3 text-left font-normal text-slate-700"><%= place.name %></th>
               <% @towns.each do |town| %>
-                <td class="px-4 py-3 text-right font-semibold text-slate-900">~<%= format_drive_time(approx_drive_minutes(town.distance_to(place))) %></td>
+                <td class="px-4 py-3 text-right font-semibold text-slate-900">~<%= town_drive_time(town, place) %></td>
               <% end %>
             </tr>
           <% end %>
@@ -105,7 +105,7 @@
       <div class="flex flex-wrap items-baseline justify-between gap-3 mb-8">
         <h2 class="font-headline text-2xl font-bold text-slate-900">
           <%= town.name %>, Co. <%= town.county %>
-          <span class="text-base font-medium text-slate-500">— ~<%= format_drive_time(approx_drive_minutes(town.distance_to(Town::DUBLIN))) %> to the city centre</span>
+          <span class="text-base font-medium text-slate-500">— ~<%= town_drive_time(town, Town::DUBLIN) %> to the city centre</span>
         </h2>
         <%= link_to "More on #{town.name}", town_path(town), class: "text-sm font-semibold text-[#0F224F] hover:underline" %>
       </div>

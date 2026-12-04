@@ -236,6 +236,19 @@ class PublicBrowsingTest < ActionDispatch::IntegrationTest
     assert_select "a[href='tel:+353870072111']", text: "+353 87 007 2111"
   end
 
+  # The straight-line estimate puts Blessington ~15 min closer to everything
+  # than the real drive; the town carries its own correction.
+  test "Blessington drive times include its extra 15 minutes" do
+    create(:property, status: :published, city: "Blessington")
+    town = Town.find("blessington")
+    base = ApplicationController.helpers.approx_drive_minutes(town.distance_to(Town::CITYWEST))
+
+    get town_path("blessington")
+
+    expected = ApplicationController.helpers.format_drive_time(base + 15)
+    assert_select "li", text: /Citywest\s+~#{expected}/
+  end
+
   private
 
   def with_bookings_open

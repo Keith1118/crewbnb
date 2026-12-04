@@ -28,9 +28,13 @@ class Town
   # Where Dublin jobs tend to be, for the drive-time table on the Dublin page.
   DUBLIN_SITES = [ DUBLIN, CITYWEST, TALLAGHT, BLANCHARDSTOWN, DUBLIN_AIRPORT ].freeze
 
-  attr_reader :slug, :name, :county, :latitude, :longitude, :intro, :nearby
+  attr_reader :slug, :name, :county, :latitude, :longitude, :intro, :nearby, :extra_drive_minutes
 
-  def initialize(slug:, name:, county:, latitude:, longitude:, intro:, nearby:)
+  # extra_drive_minutes is added to every estimated drive time from the town,
+  # where the straight-line estimate is known to run short: Blessington has
+  # no direct road north and the N81 is slow, so its times came out ~15 min
+  # quicker than the drive really is.
+  def initialize(slug:, name:, county:, latitude:, longitude:, intro:, nearby:, extra_drive_minutes: 0)
     @slug = slug
     @name = name
     @county = county
@@ -38,6 +42,7 @@ class Town
     @longitude = longitude
     @intro = intro
     @nearby = nearby
+    @extra_drive_minutes = extra_drive_minutes
   end
 
   ALL = [
@@ -61,7 +66,8 @@ class Town
         "Blessington is on the N81 in west Wicklow, beside the Blessington Lakes. It's a straight run up to Tallaght, Citywest and the M50, and across to Naas and the M7 — close enough to commute to south and west Dublin sites, far enough out to get a whole house for a crew.",
         "The houses here, around Tulfarris Village on the lakeshore, take a full team under one roof: three bedrooms, a kitchen to cook in, and parking outside."
       ],
-      nearby: [ CITYWEST, TALLAGHT, NAAS, NEWBRIDGE, DUBLIN ]
+      nearby: [ CITYWEST, TALLAGHT, NAAS, NEWBRIDGE, DUBLIN ],
+      extra_drive_minutes: 15
     )
   ].freeze
 

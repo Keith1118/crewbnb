@@ -125,6 +125,11 @@ module ApplicationHelper
     [ (minutes / 5.0).round * 5, 5 ].max
   end
 
+  # Estimated drive from a town to a place, with the town's own correction.
+  def town_drive_time(town, place)
+    format_drive_time(approx_drive_minutes(town.distance_to(place)) + town.extra_drive_minutes)
+  end
+
   def format_drive_time(minutes)
     return nil if minutes.blank?
     return "#{minutes} min" if minutes < 60

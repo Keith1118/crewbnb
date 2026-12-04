@@ -98,7 +98,7 @@
         <% @town.nearby.each do |place| %>
           <li class="flex items-center justify-between px-4 py-3 text-sm">
             <span class="text-slate-700"><%= place.name %></span>
-            <span class="font-semibold text-slate-900">~<%= format_drive_time(approx_drive_minutes(@town.distance_to(place))) %></span>
+            <span class="font-semibold text-slate-900">~<%= town_drive_time(@town, place) %></span>
           </li>
         <% end %>
       </ul>
